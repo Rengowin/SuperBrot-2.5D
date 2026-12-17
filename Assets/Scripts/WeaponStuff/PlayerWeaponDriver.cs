@@ -29,6 +29,10 @@ public class PlayerWeaponDriver : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
             weapons.Reload();
+
+        //since many people used r to reload, if your ammo is empty there will be an auto reload
+        if (weapons.Current is Range range && range.Ammo <= 0)
+            weapons.Reload();
     }
 
     void UpdateAimFromMousePlane()

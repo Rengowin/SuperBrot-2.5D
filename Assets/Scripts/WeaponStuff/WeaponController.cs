@@ -96,7 +96,11 @@ public class WeaponController : MonoBehaviour
 
     public void Reload()
     {
-        if (Current is Range range) range.Reload(); NotifyAmmo();
+        if (Current is Range range)
+        {
+            range.Reload();
+            NotifyAmmo();
+        }
     }
 
     private void ApplyRuntimeRefs(Weapon weapon)
